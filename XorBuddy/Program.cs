@@ -1,4 +1,4 @@
-﻿//
+//
 // Program.cs
 //
 // Copyright (c) 2015 Heath Leach
@@ -57,11 +57,12 @@ namespace XorBuddy {
 				"QW5kIGxpZnRzIHRvIHRoZSBjaGFuZ2luZyBtb29u",
 				"SGlzIGNoYW5naW5nIGV5ZXMu" };
 
-			var xb = new XorBuddy();
+			var engine = new XorEngine();
+			var xb = new XorBuddy(engine);
 			byte[] key = Convert.FromBase64String(keystring);
 			foreach (string s in strings) {
 				var sample = Utility.XorBytes(Convert.FromBase64String(s), key);
-				xb.AddSample(sample);
+				engine.AddSample(sample);
 			}
 			xb.RunUI();			
 
